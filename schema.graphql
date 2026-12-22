@@ -1,0 +1,80 @@
+"""
+Root Query Type
+"""
+type Query {
+  """
+  Fetches a product by its identifiers
+  """
+  product(
+    """
+    Global Trade Item Number
+    """
+    gtin: String!
+    """
+    Locale code (e.g., en-US)
+    """
+    locale: String!
+  ): Product
+}
+
+"""
+Represents a product in the system
+"""
+type Product {
+  """
+  A detailed description of the product
+  """
+  description: String
+  """
+  Global Trade Item Number
+  """
+  gtin: String!
+  """
+  List of ingredients (Restricted)
+  """
+  ingredients: String
+  """
+  The manufacturer of this product
+  """
+  manufacturer: Manufacturer
+  """
+  The display name of the product
+  """
+  productName: String
+}
+
+"""
+Represents the entity that manufactures the product
+"""
+type Manufacturer {
+  """
+  The physical address of the manufacturer
+  """
+  address: Address
+  """
+  Internal company code (Restricted)
+  """
+  internalCode: String
+  """
+  The name of the manufacturer
+  """
+  name: String
+}
+
+"""
+Represents a physical address
+"""
+type Address {
+  """
+  The city name
+  """
+  city: String
+  """
+  The postal or zip code
+  """
+  postalCode: String
+  """
+  The street name (Restricted)
+  """
+  street: String
+}

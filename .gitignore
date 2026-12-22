@@ -1,0 +1,21 @@
+# Node.js
+node_modules/
+**/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Azure secrets
+.env
+.env.*
+local.settings.json
+**/local.settings.json
+
+# .NET
+bin/
+obj/
+
+# IDE
+.vs/

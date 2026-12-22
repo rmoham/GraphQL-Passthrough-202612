@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: Product Nested API (3-Level)
+  version: 1.0.0
+paths:
+  /product:
+    get:
+      summary: Get product with nested manufacturer and address
+      parameters:
+        - name: gtin
+          in: query
+          required: true
+          schema: { type: string }
+        - name: locale
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        gtin: { type: string }
+        productName: { type: string }
+        description: { type: string }
+        ingredients:
+          type: string
+          description: "RESTRICTED - blocked by APIM rule /Product/ingredients"
+        manufacturer:
+          $ref: "#/components/schemas/Manufacturer"
+    Manufacturer:
+      type: object
+      properties:
+        name: { type: string }
+        internalCode:
+          type: string
+          description: "RESTRICTED - blocked by APIM rule /Manufacturer/internalCode"
+        address:
+          $ref: "#/components/schemas/Address"
+    Address:
+      type: object
+      properties:
+        city: { type: string }
+        postalCode: { type: string }
+        street:
+          type: string
+          description: "RESTRICTED - blocked by APIM rule /Address/street"
